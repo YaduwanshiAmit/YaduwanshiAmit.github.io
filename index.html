@@ -48,9 +48,23 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
-    </style>
+    
+/* --- visual upgrade additions --- */
+.bg-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.bg-fx .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.28;animation:blobFloat 20s ease-in-out infinite;}
+.bg-fx .b1{width:480px;height:480px;background:#6366f1;top:-160px;left:-120px;}
+.bg-fx .b2{width:420px;height:420px;background:#22d3ee;top:35%;right:-160px;animation-delay:-7s;}
+.bg-fx .b3{width:380px;height:380px;background:#f472b6;bottom:-160px;left:25%;animation-delay:-13s;}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(40px,-30px) scale(1.08);}66%{transform:translate(-30px,25px) scale(0.95);}}
+body, header, main, footer, .tab-content{position:relative;z-index:1;}
+.grad-text{background:linear-gradient(120deg,#4f46e5,#0ea5e9 60%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.glow-card{transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;}
+.glow-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(79,70,229,0.35);border-color:#c7d2fe;}
+
+</style>
 </head>
 <body class="bg-[#f8fafc] text-slate-800 flex flex-col min-h-screen">
+<div class="bg-fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
     <!-- Top Alert bar: Highlighting PMRF Status -->
     <div class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white text-xs md:text-sm font-semibold py-2.5 px-4 text-center">
@@ -122,7 +136,7 @@
         <!-- ================= HOME TAB ================= -->
         <section id="home" class="tab-content active">
             <!-- Hero Layout -->
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 md:p-12 shadow-sm mb-12 flex flex-col lg:flex-row gap-10 items-center">
+            <div class="bg-white rounded-3xl border border-slate-200 p-8 md:p-12 shadow-sm glow-card mb-12 flex flex-col lg:flex-row gap-10 items-center">
                 <!-- Profile Image & Quick Links -->
                 <div class="w-full lg:w-1/3 flex flex-col items-center">
                     <div class="relative w-48 h-48 md:w-60 md:h-60 rounded-2xl overflow-hidden shadow-lg border-4 border-white ring-4 ring-indigo-50 bg-slate-50 flex items-center justify-center">
@@ -161,7 +175,7 @@
                     <div>
                         <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Biography</span>
                         <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 mt-3 tracking-tight leading-tight">
-                            Amit Singh
+                            <span class="grad-text">Amit Singh</span>
                         </h1>
                         <p class="text-lg md:text-xl font-medium text-slate-500 mt-2">Prime Minister Research Fellow (PMRF)</p>
                         <p class="text-md text-slate-600 mt-1">Indian Institute of Technology, Roorkee (Uttarakhand, India)</p>
@@ -494,7 +508,7 @@
                 </div>
 
                 <!-- National Qualifications Card -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mt-8">
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm glow-card mt-8">
                     <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-award text-indigo-600"></i> National Examinations & Certifications
                     </h3>
@@ -583,7 +597,7 @@
                     <h3 class="text-lg font-bold text-slate-900">Mentorship & Collaborations</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Supervisor 1 -->
-                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card flex items-start gap-4">
                             <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-lg flex-shrink-0">
                                 <i class="fa-solid fa-graduation-cap"></i>
                             </div>
@@ -597,7 +611,7 @@
                         </div>
 
                         <!-- Collaborator 2 -->
-                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card flex items-start gap-4">
                             <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 text-lg flex-shrink-0">
                                 <i class="fa-solid fa-earth-europe"></i>
                             </div>
@@ -626,15 +640,15 @@
 
                 <!-- Google Scholar quick stats -->
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 text-center shadow-sm">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 text-center shadow-sm glow-card">
                         <span class="text-3xl font-extrabold text-indigo-600 block">40+</span>
                         <span class="text-xs font-medium text-slate-500 mt-1 uppercase tracking-wider">Total Citations</span>
                     </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 text-center shadow-sm">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 text-center shadow-sm glow-card">
                         <span class="text-3xl font-extrabold text-indigo-600 block">Q1 / Q2</span>
                         <span class="text-xs font-medium text-slate-500 mt-1 uppercase tracking-wider">Journal Rankings</span>
                     </div>
-                    <div class="bg-white p-5 rounded-xl border border-slate-200 text-center shadow-sm col-span-2 md:col-span-1">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 text-center shadow-sm glow-card col-span-2 md:col-span-1">
                         <a href="https://scholar.google.com/citations?user=sW2C-aMAAAAJ&hl=en" target="_blank" class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center justify-center gap-1 h-full py-2">
                             <span>Open Scholar Profile</span> <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                         </a>
@@ -645,7 +659,7 @@
                 <div class="space-y-6">
 
                     <!-- Paper 1 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-indigo-200 transition relative overflow-hidden">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card hover:border-indigo-200 transition relative overflow-hidden">
                         <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-600"></div>
                         <div class="flex flex-wrap items-center gap-2 mb-2">
                             <span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Highly Cited</span>
@@ -675,7 +689,7 @@
                     </div>
 
                     <!-- Paper 2 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-indigo-200 transition relative overflow-hidden">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card hover:border-indigo-200 transition relative overflow-hidden">
                         <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-600"></div>
                         <div class="flex flex-wrap items-center gap-2 mb-2">
                             <span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pyrolysis</span>
@@ -705,7 +719,7 @@
                     </div>
 
                     <!-- Paper 3 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-indigo-200 transition relative overflow-hidden">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card hover:border-indigo-200 transition relative overflow-hidden">
                         <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-600"></div>
                         <div class="flex flex-wrap items-center gap-2 mb-2">
                             <span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Bio-methane</span>
@@ -735,7 +749,7 @@
                     </div>
 
                     <!-- Paper 4 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-indigo-200 transition relative overflow-hidden">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card hover:border-indigo-200 transition relative overflow-hidden">
                         <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-indigo-600"></div>
                         <div class="flex flex-wrap items-center gap-2 mb-2">
                             <span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Spatiotemporal Analysis</span>
@@ -781,7 +795,7 @@
                 <div class="space-y-6">
 
                     <!-- Conference 1 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card flex flex-col md:flex-row gap-6">
                         <div class="w-full md:w-1/4">
                             <span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-1 rounded block text-center uppercase tracking-wide">EGU 2026</span>
                             <span class="text-slate-400 text-xs text-center block mt-2 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Vienna, Austria</span>
@@ -803,7 +817,7 @@
                     </div>
 
                     <!-- Conference 2 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card flex flex-col md:flex-row gap-6">
                         <div class="w-full md:w-1/4">
                             <span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-1 rounded block text-center uppercase tracking-wide">EGU 2024</span>
                             <span class="text-slate-400 text-xs text-center block mt-2 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Vienna, Austria</span>
@@ -825,7 +839,7 @@
                     </div>
 
                     <!-- Conference 3 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card flex flex-col md:flex-row gap-6">
                         <div class="w-full md:w-1/4">
                             <span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-1 rounded block text-center uppercase tracking-wide">CBIP R&D</span>
                             <span class="text-slate-400 text-xs text-center block mt-2 font-medium"><i class="fa-solid fa-location-dot mr-1"></i> New Delhi, India</span>
@@ -866,7 +880,7 @@
                     </h3>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card space-y-3">
                             <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-1 rounded uppercase">Course TA</span>
                             <h4 class="font-bold text-slate-900 text-md">Renewable Energy Systems Laboratory</h4>
                             <p class="text-xs text-slate-500">Hydro and Renewable Energy Department</p>
@@ -874,7 +888,7 @@
                                 Assisting postgraduate (M.Tech) and doctoral candidates with biological digester assemblies, algal culture mechanics, gas measurement calibrations, and volatile solid evaluations.
                             </p>
                         </div>
-                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card space-y-3">
                             <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-2 py-1 rounded uppercase">Course TA</span>
                             <h4 class="font-bold text-slate-900 text-md">Environmental Quality & Wastewater Engineering</h4>
                             <p class="text-xs text-slate-500">HRED Core Module</p>
@@ -921,7 +935,7 @@
 
                 <!-- Extracurricular Roles -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card flex items-start gap-4">
                         <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 text-lg">
                             <i class="fa-solid fa-people-group"></i>
                         </div>
@@ -931,7 +945,7 @@
                             <p class="text-xs text-slate-500 mt-2 leading-relaxed">Managing gas analyzer scheduling, procurement approvals, safety protocols, and general environmental safety guidelines at the EBR Laboratory, IIT Roorkee.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-start gap-4">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm glow-card flex items-start gap-4">
                         <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center flex-shrink-0 text-lg">
                             <i class="fa-solid fa-handshake-angle"></i>
                         </div>
@@ -948,7 +962,7 @@
                     <h3 class="text-xl font-bold text-slate-900"><i class="fa-solid fa-images text-indigo-600 mr-2"></i> Gallery</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                         <!-- Image item 1 -->
-                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:scale-[1.02] transition">
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm glow-card hover:scale-[1.02] transition">
                             <div class="h-44 bg-slate-50 flex items-center justify-center overflow-hidden relative">
                                 <img src="images/field_sampling.jpg" alt="Field Gas Sampling" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('gal-placeholder-1').classList.remove('hidden');">
                                 <div id="gal-placeholder-1" class="hidden w-full h-full bg-slate-100 flex items-center justify-center text-slate-300">
@@ -961,7 +975,7 @@
                             </div>
                         </div>
                         <!-- Image item 2 -->
-                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:scale-[1.02] transition">
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm glow-card hover:scale-[1.02] transition">
                             <div class="h-44 bg-slate-50 flex items-center justify-center overflow-hidden relative">
                                 <img src="images/bioreactor_setup.jpg" alt="Algal Bioreactor Setup" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('gal-placeholder-2').classList.remove('hidden');">
                                 <div id="gal-placeholder-2" class="hidden w-full h-full bg-slate-100 flex items-center justify-center text-slate-300">
@@ -974,7 +988,7 @@
                             </div>
                         </div>
                         <!-- Image item 3 -->
-                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:scale-[1.02] transition">
+                        <div class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm glow-card hover:scale-[1.02] transition">
                             <div class="h-44 bg-slate-50 flex items-center justify-center overflow-hidden relative">
                                 <img src="images/lab_group.jpg" alt="Lab Research Group" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('gal-placeholder-3').classList.remove('hidden');">
                                 <div id="gal-placeholder-3" class="hidden w-full h-full bg-slate-100 flex items-center justify-center text-slate-300">
@@ -1132,7 +1146,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                     <!-- Professional Info card -->
-                    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm glow-card space-y-6">
                         <h3 class="text-xl font-bold text-slate-900">Contact Details</h3>
                         
                         <div class="space-y-4">
@@ -1177,7 +1191,7 @@
                     </div>
 
                     <!-- Modern Contact form mock -->
-                    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm glow-card">
                         <h3 class="text-xl font-bold text-slate-900 mb-6">Send a Message</h3>
                         
                         <form action="#" id="contact-form" class="space-y-4">
