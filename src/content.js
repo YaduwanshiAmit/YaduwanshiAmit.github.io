@@ -80,7 +80,7 @@ export const work = [
 ];
 
 export const about = {
-  photo: { src: '/images/portrait.webp', w: 580, h: 725, alt: 'Portrait of Amit Singh' },
+  photo: { src: '/images/portrait.webp', w: 656, h: 820, alt: 'Portrait of Amit Singh' },
   paragraphs: [
     'Urban lakes are treated as scenery, yet a nutrient-loaded lake works as a source of methane and carbon dioxide. My doctoral research measures these emissions in the field and assesses one way of reducing them: removing the algae and recovering its energy.',
     'The thesis is supervised by Prof. Sanjeev Kumar Prajapati at IIT Roorkee and Prof. Attila Bai at the University of Debrecen, Hungary. The synopsis is complete and the defence is scheduled for January 2027.',
