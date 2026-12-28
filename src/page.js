@@ -1,5 +1,5 @@
 /** page.js — turns content.js into plain HTML. Runs at build time (vite.config.js). */
-import { site, person, hero, work, about, publications, submitted, patent, talks, service, fieldwork } from './content.js';
+import { site, person, hero, film, work, about, publications, submitted, patent, talks, service, fieldwork } from './content.js';
 import * as figures from './figures.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -41,6 +41,18 @@ export const body = `
     </div>
   </section>
 
+  <section class="film" id="system" data-film aria-label="${esc(film.title)}">
+    <div class="film__stage">
+      <canvas class="film__canvas" data-film-canvas role="img" aria-label="${esc(film.caption[1])}"></canvas>
+      <img class="film__still" src="/images/plant-model.webp" width="1600" height="900" alt="${esc(film.caption[1])}" loading="lazy" decoding="async" />
+      <div class="film__head"><h2 class="film__title">${esc(film.title)}</h2><p class="film__caption meta"><b>${esc(film.caption[0])}</b> ${esc(film.caption[1])}</p></div>
+      <ol class="film__steps">
+        ${film.steps.map((t, i) => `<li${i ? '' : ' class="on"'}><p class="meta">${i + 1} / ${film.steps.length}&ensp;${esc(t.name)}</p><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p>${t.result ? `<p class="result"><b>${esc(t.result[0])}</b><span>${esc(t.result[1])}</span></p>` : ''}</li>`).join('')}
+      </ol>
+      <ol class="film__rail meta" aria-hidden="true">${film.steps.map((t) => `<li>${esc(t.name)}</li>`).join('')}</ol>
+    </div>
+  </section>
+
   <section class="section" id="work">
     <h2>Selected work</h2>
     <ol class="work">
@@ -53,7 +65,7 @@ export const body = `
           ${more(w.links)}
         </div>
         <figure class="work__fig" data-reveal>
-          ${w.photo && w.figure ? '<div class="duo">' : ''}${w.photo ? zoom(w.photo, w.caption) : ''}${w.figure ? figures[w.figure] : ''}${w.photo && w.figure ? '</div>' : ''}
+          ${w.photo && w.figure ? '<div class="duo">' : ''}${w.photo ? zoom(w.photo, w.caption) : ''}${w.model ? `<div class="model">${img(w.model, w.model.alt)}${w.model.labels.map(([x, y, a, b]) => `<p class="meta" style="left:${x}%;top:${y}%"><b>${esc(a)}</b>${b ? `<br />${esc(b)}` : ''}</p>`).join('')}</div>` : ''}${w.figure ? figures[w.figure] : ''}${w.photo && w.figure ? '</div>' : ''}
           <figcaption class="meta">${esc(w.caption)}${w.credit ? ` ${out(w.credit[1], esc(w.credit[0]))}` : ''}</figcaption>
         </figure>
       </li>`).join('')}

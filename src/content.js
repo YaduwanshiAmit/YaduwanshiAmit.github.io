@@ -28,6 +28,20 @@ export const hero = {
   caption: ['Fig. 1', 'Section model of a eutrophic lake: sediment, water, and a floating chamber.'],
 };
 
+// The scroll film after the opening. One entry per stop of the model (blender/plant.py), in order.
+export const film = {
+  title: 'From lake to fuel',
+  caption: ['Fig. 2', 'Conceptual model of the assessed system. Not to scale.'],
+  steps: [
+    { name: 'Lake', title: 'Too many nutrients', body: 'Urban lakes receive nutrients faster than they can absorb them. Algae covers the surface, and as it decays it releases methane.' },
+    { name: 'Harvest', title: 'Take the algae out', body: 'Collected before it decays, the algae stops being a source of gas. It becomes a feedstock.' },
+    { name: 'Digestion', title: 'Let microbes do the work', body: 'In a sealed tank without oxygen, the algae breaks down into biogas.', result: ['194.0 mL', 'methane per gram of volatile solids, best batch yield'] },
+    { name: 'Hydrogen', title: 'Add sunlight', body: 'Solar panels float on the same lake. They run an electrolyser, which splits water into hydrogen and oxygen.' },
+    { name: 'Methanation', title: 'Upgrade the gas', body: 'Biogas still carries carbon dioxide. Hydrogen converts it into more methane.' },
+    { name: 'Fuel', title: 'Count everything', body: 'The gas comes out carbon negative on its own solar array. It does not yet pay for itself, with a 6.6% return against a 9.6% discount rate.', result: ['−1.72 kg', 'CO₂-eq per Nm³ of biomethane'] },
+  ],
+};
+
 // figure: a drawing from src/figures.js. photo: a picture. With both, they sit side by side. links: papers and abstracts on the same subject.
 export const work = [
   {
@@ -43,7 +57,8 @@ export const work = [
     body: 'Urban lakes receive nutrients faster than they can absorb them. Hauz Khas Lake, fed by treated sewage, and a hypereutrophic pond in Bhagwanpur were followed from dissolved oxygen to chlorophyll-a, with Bhimtal Lake and Omkareshwar Reservoir as controls.',
     result: ['191.7 ± 10.7', 'Trophic State Index of Hauz Khas Lake, far into the hypereutrophic class'],
     meta: ['Field study', 'New Delhi, Roorkee, Nainital, Omkareshwar'],
-    figure: 'lakes', caption: 'Three of the sites at one scale, north up. Omkareshwar Reservoir is too large to fit.', credit: ['Shorelines © OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
+    model: { src: '/images/lakes-model.webp', w: 1200, h: 1040, alt: 'Model of Bhimtal Lake, Hauz Khas Lake and Bhagwanpur Pond, cut to one scale', labels: [[17, 80, 'Bhimtal Lake', 'Nainital'], [74.9, 34, 'Hauz Khas Lake', 'New Delhi'], [75.6, 60, 'Bhagwanpur Pond', 'Roorkee'], [74.1, 85, '500 m', '']] },
+    caption: 'Real shorelines of three sites, cut to one scale, north up. Depths are not modelled. Omkareshwar Reservoir is too large to fit.', credit: ['Shorelines © OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
     links: [['Paper, 2025', 'https://doi.org/10.1016/j.scowo.2025.100126'], ['EGU abstract, 2024', 'https://doi.org/10.5194/egusphere-egu24-14427']],
   },
   {

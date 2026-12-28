@@ -51,7 +51,7 @@ export function initHero(section) {
   }
 
   function tick(t) {
-    const dt = Math.min(0.1, (t - last) / 1000);
+    const dt = Math.min(0.1, Math.max(0, (t - last) / 1000));
     last = t;
     const run = section.offsetHeight - canvas.clientHeight;
     const top = section.getBoundingClientRect().top - parseFloat(getComputedStyle(canvas.parentElement).top);

@@ -1,7 +1,9 @@
 import { initHero } from './hero.js';
+import { initFilm } from './film.js';
 import { initViewer } from './viewer.js';
 
 initHero(document.querySelector('[data-hero]'));
+initFilm(document.querySelector('[data-film]'));
 initViewer(document.querySelector('[data-viewer]'));
 
 // each block settles into place once, the first time it is reached (see "motion" in style.css)
@@ -27,7 +29,7 @@ const go = (id) => {
   place();
 };
 const seen = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) go(e.target.id === 'about' ? 'work' : e.target.id);
+  for (const e of entries) if (e.isIntersecting) go(['about', 'system'].includes(e.target.id) ? 'work' : e.target.id);
 }, { rootMargin: '-45% 0px -54% 0px' });
 document.querySelectorAll('main > section').forEach((s) => seen.observe(s));
 // the footer is too short to reach mid-screen: it counts once most of it shows
